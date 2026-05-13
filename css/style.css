@@ -1,0 +1,358 @@
+/*1. configuração global (visual da pagina) */
+*{
+    box-sizing: border-box;
+    /* qdo vc usa essa propriedade, vc está dizendo ao navegador : o tamanho que eu dei é o tamanho final.
+    se eu add borda ou espaço interno, dê um jieto de espremer o conteúdo lá dentro. */
+}
+
+/*evita aque bordas estuquem o tamanho dos elementos */
+
+body {
+    margin: 0;
+    /*tira o espaço em branco padrão que vem nas bordas das páginas */
+    display: flex;
+    /* ativa o "modo organizador" para alinhasr os elemntos facilmete */
+    flex-direction: column;
+    /* empilha os elementos um mebaixo do outro (como uma coluna) */
+    align-items: center;
+    /* alinha todos os elemntos exatamento no centro horizontal */
+    background: rgb(245, 193, 133);  
+    /* define a cor de fundo (essa é a cor que vc escolheu) */
+    padding-top: 0px;
+    /* cria um espaço de respiro no topo para o titulo não grudar no teto */
+    font-family: sans-serif;
+    /* escolhe uma fonte limpa e sem "pezinhos" nas letras */
+    min-height: 100vh;
+    /* garante que o fundo cubra a tela inteira, mesmo se tiver pouco conteúdo. */
+ }
+
+ /* Imagem topo */
+ .banner-topo {
+    width: 100%;            /*garante que o container ocupe toda a largura da tela */
+    height: 100px;          /* define a altura fixa que vc pediu. */
+    overflow: hidden;       /* esconde qq parte da imagem que sobrar para fora de 30px */
+ }
+
+ .banner-topo img {
+    width: 100%;            /* faz a imagem esticar para ocupar toda a largura */
+    height: 100%;           /* faz a imagem ocupar toda altura do container (30px) */
+    object-fit: cover;      /*o SEGREDO; corta a imagem proporcionalmente para anão ficar "achatada" */
+    object-position: center;/* garante que o meio da foto apareça. */
+
+ }
+
+ /* 3. espaçamento para o titulo */
+ /* como tiramos o padding do body, precisamos dar espaço pro titulo não grudar na imagem */
+ .header-central {
+    margin-top: 40px;       /*dá um espaço entre a imagem do topo e o nome do restaurante */
+    text-align: center;
+ }
+
+ /*2. ANIMAÇÕES (Os roteiros) */
+ @keyframes pulso {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+
+    }
+
+    50% {
+        transform: scale(1.05);
+        opacity: 0.9;
+    }
+ }
+
+ @keyframes passarBichos {
+    to {
+        transform:  translateX(-50%);
+    }
+ }
+
+ @keyframes marquee {
+    from {
+        left: 100%;
+    }
+
+    to {
+        left: -100%;
+    }
+ }
+
+ /*3. CABEÇALHO E LETREIRO */
+ .header-central {
+    text-align: center;
+    width: 100%;
+    margin-bottom: 40px;
+ }
+
+ .container-titulo {
+    animation: pulso 2s infinite ease-in-out;
+
+ }
+
+.titulo-principal {
+    font-family: 'Arial Black', sans-serif;
+    font-size: 70px;
+    color: #000;
+    margin: 0;
+    text-align: center;
+}
+
+
+ /* ----Ajuste dos Bichos (MARQUEE) ---*/
+
+ /* ---- LETREIRO DOS ANIMAIS (VERSÃO GIGANTE) --- */
+ .letreiro-animais {
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    padding: 20px 0;
+ }
+
+ /* Aqui é onde a mágica acontece */
+ .marquee-content {
+    display: inline-block;
+    animation: passarBichos 10s linear infinite;
+ }
+
+ /* este seletor garante que QQ coisa dentro do letreiro creça */
+ .marquee-content span,
+ .marquee-content i,
+ .bichos {
+    font-size: 120px !important;
+    /* O !important garante que ninguem ignore essa ordem */
+    padding-right: 50px;
+    display: inline-block;
+ } 
+
+ @keyframes passarBichos {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+ }
+
+ /* 4. BOTÕES 3D (Efeito de Cubo que Gira) */
+.menu-container {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+.btn-3d {
+    position: relative;
+    width: 150px;
+    height: 50px;
+    transform-style: preserve-3d;
+    transition: 0.5s;
+}
+
+
+.btn-3d:hover {
+    transform: perspective(1000px) rotateX(90deg);
+}
+
+
+.btn-3d span {
+    position: absolute;
+    inset: 0;
+
+    /* Atalho para top/left/width/height 100% */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border: 2px solid #000;
+    background: rgba(1, 59, 248, 0.9);
+    backface-visibility: hidden;
+    transition: 0.5s;
+}
+
+
+ .btn-3d:hover span {
+    background: #e11212;
+    color: #fff;
+
+ } 
+
+ /* Posicionamento das faces do botão */
+.btn-3d span:nth-child(1) {
+    transform: translateZ(25px);
+}
+
+
+ .btn-3d span:nth-child(2) {
+    transform: rotateX(-90deg) translateZ(25px);
+ }
+
+ /* 5. CARDS DE COMIDA (Efeito de Elevação) */
+.cards-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    width: 250px;
+    overflow: hidden;
+    transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card:hover {
+    transform: translateY(-15px) scale(1.03);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+/* 6. FORMULÁRIO (Efeito de Foco/Zoom) */
+
+.contato-container {
+    background: rgba(255, 255, 255, 0.3); /* Fundo sutil */
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+}
+
+/* 2. O FORMULÁRIO (O pai de todos) */
+.form-contato {
+    display: flex !important;       /* FORÇA o modo organizador */
+    flex-direction: column;         /* Empilha as LINHAS */
+    gap: 15px;                      /* Espaço entre cada andar do formulário */
+}
+
+/* 3. AS LINHAS (Onde os campos ficam lado a lado) */
+.input-row {
+    display: flex !important;       /* FORÇA o modo lado a lado */
+    flex-direction: row;            /* Garante que seja horizontal */
+    gap: 15px;                      /* Espaço entre os campos vizinhos */
+    width: 100%;
+}
+
+/* 4. OS CAMPOS (Inputs e Textarea) */
+.form-contato input,
+.form-contato textarea {
+    padding: 15px;
+    border-radius: 10px;
+    border: none;
+    font-size: 16px;
+    width: 100%;                    /* Ocupa o espaço que o FLEX der para ele */
+    box-sizing: border-box;         /* Lembra? Para a borda não expulsar o campo */
+}
+
+/* 5. AS PROPORÇÕES (A mágica da divisão) */
+/* Se a linha tiver flex-1 e flex-3, o flex-3 será 3x maior */
+.flex-1 { flex: 1 !important; }
+.flex-2 { flex: 2 !important; }
+.flex-3 { flex: 3 !important; }
+
+/* 6. O BOTÃO (Para não ficar pequeno como na imagem) */
+.btn-enviar {
+    background: #262626;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    width: fit-content;             /* O botão fica do tamanho do texto */
+    align-self: center;             /* Centraliza o botão no meio do formulário */
+}
+
+/* --- FOOTER SOCIAL --- */
+.social-footer {
+    width: 100%;
+    padding: 40px 0;
+    background: #262626;
+    display: flex;
+    justify-content: center;
+}
+
+.social-icons {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+}
+
+.social-icons li a {
+    width: 60px;
+    height: 60px;
+    background-color: #fff;
+    text-align: center;
+    line-height: 60px;
+    font-size: 25px;
+    display: block;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    /* Corta a cor que vem de baixo */
+    border: 3px solid #fff;
+    z-index: 1;
+    transition: .5s;
+    color: #262626;
+    /* Cor inicial do ícone */
+    text-decoration: none;
+}
+
+/* O "Segredo": A cor que sobe */
+.social-icons li a:before {
+    content: "";
+    position: absolute;
+    top: 100%;
+    /* Começa escondido abaixo do botão */
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: .5s;
+    z-index: -1;
+    /* Fica atrás do ícone, mas na frente do fundo branco */
+}
+
+/* Quando passa o mouse */
+.social-icons li a:hover {
+    color: #fff;
+    /* Muda o ícone para branco */
+}
+
+.social-icons li a:hover:before {
+    top: 0;
+    /* Sobe a cor de fundo */
+}
+
+/* Cores específicas de cada rede */
+.social-icons li:nth-child(1) a:before {
+    background: #3b5999;
+}
+
+/* Facebook */
+.social-icons li:nth-child(2) a:before {
+    background: #55acee;
+}
+
+/* Twitter */
+.social-icons li:nth-child(3) a:before {
+    background: #0077b5;
+}
+
+/* LinkedIn */
+.social-icons li:nth-child(4) a:before {
+    background: #dd4b39;
+}
+
+/* Instagram/Google */ 
